@@ -1,31 +1,29 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A Little Light for 2027</title>
+<title>The Firefly Jar 2027</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,800;1,400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;font-family:Nunito,sans-serif;color:#fff4e6;background:linear-gradient(#150b2e 0%,#3a1c5e 35%,#8e3f6b 65%,#e9895a 92%,#f7b872 100%);background-attachment:fixed;overflow-x:hidden}
 #sky{position:fixed;inset:0;z-index:0;pointer-events:none}
-.moon{position:fixed;top:5vh;left:50%;margin-left:-70px;width:140px;height:140px;border-radius:50%;z-index:0;pointer-events:none;
- background:radial-gradient(circle at 38% 36%,#fffbe8,#ffe9a8 60%,#f6cf7e);
- box-shadow:0 0 70px 30px #ffe9a866,0 0 200px 90px #ffd27a33;animation:glow 6s ease-in-out infinite}
-@keyframes glow{50%{box-shadow:0 0 90px 40px #ffe9a888,0 0 240px 110px #ffd27a44}}
-.hills{position:fixed;left:0;right:0;bottom:0;height:230px;z-index:1;pointer-events:none}
+.moon{position:fixed;top:4vh;right:8vw;width:90px;height:90px;border-radius:50%;z-index:0;pointer-events:none;background:radial-gradient(circle at 38% 36%,#fffbe8,#ffe9a8 60%,#f6cf7e);box-shadow:0 0 60px 24px #ffe9a855,0 0 160px 70px #ffd27a2a;animation:glow 6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 80px 34px #ffe9a877,0 0 200px 90px #ffd27a3a}}
+.hills{position:fixed;left:0;right:0;bottom:0;height:200px;z-index:1;pointer-events:none}
 .hills svg{width:100%;height:100%;display:block}
 .win{animation:tw 3s ease-in-out infinite}
 @keyframes tw{50%{opacity:.35}}
-#app{position:relative;z-index:2;max-width:460px;margin:0 auto;padding:190px 20px 260px;text-align:center}
-.year{font-family:Fraunces,serif;font-weight:800;font-size:96px;line-height:1;letter-spacing:2px;background:linear-gradient(#fff6d6,#ffc069);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 24px #ffb86688);animation:rise 1.4s ease-out both}
-h1{font-family:Fraunces,serif;font-weight:600;font-size:27px;margin:12px 0 8px;line-height:1.25;animation:rise 1.4s .25s ease-out both}
-p.sub{opacity:.92;margin:0 0 24px;font-size:16px;line-height:1.6;animation:rise 1.4s .45s ease-out both}
+#app{position:relative;z-index:2;max-width:460px;margin:0 auto;padding:70px 20px 240px;text-align:center}
+.year{font-family:Fraunces,serif;font-weight:800;font-size:84px;line-height:1;letter-spacing:2px;background:linear-gradient(#fff6d6,#ffc069);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 24px #ffb86688);animation:rise 1.4s ease-out both}
+h1{font-family:Fraunces,serif;font-weight:600;font-size:26px;margin:12px 0 8px;line-height:1.25;animation:rise 1.4s .25s ease-out both}
+p.sub{opacity:.92;margin:0 0 20px;font-size:16px;line-height:1.6;animation:rise 1.4s .45s ease-out both}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 .glass{background:#2a113f55;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffd9a055;border-radius:24px;padding:22px;margin:18px 0;text-align:left;box-shadow:0 10px 40px #0005,inset 0 0 30px #ffb86614;animation:rise 1.4s .6s ease-out both}
 input,textarea{width:100%;margin:6px 0;padding:15px;border-radius:15px;border:1px solid #ffd9a050;background:#ffffff12;color:#fff4e6;font-size:16px;font-family:inherit;outline:none;transition:.2s}
 input::placeholder,textarea::placeholder{color:#fff4e6a0}
 input:focus,textarea:focus{border-color:#ffc27a;box-shadow:0 0 0 3px #ffc27a33}
 button{width:100%;margin:8px 0;padding:15px;border:0;border-radius:16px;font-size:17px;font-weight:700;font-family:inherit;color:#4a2410;background:linear-gradient(#ffe0a8,#ffb060);cursor:pointer;box-shadow:0 8px 28px #ffb06055;transition:.2s}
-button:hover{transform:translateY(-2px);box-shadow:0 12px 34px #ffb06077}
+button:hover{transform:translateY(-2px)}
 button.ghost{background:#ffffff1c;color:#fff4e6;box-shadow:none;font-size:14px;padding:11px}
 button.wa{background:#34c36a;color:#fff;box-shadow:0 8px 28px #34c36a55}
 .lab{font-size:14px;opacity:.92;margin-bottom:4px}
@@ -33,22 +31,29 @@ button.wa{background:#34c36a;color:#fff;box-shadow:0 8px 28px #34c36a55}
 .cd{display:flex;gap:10px;justify-content:center;margin:20px 0}
 .cd div{background:#2a113f66;border:1px solid #ffd9a044;border-radius:18px;padding:14px 10px;min-width:72px;font-size:12px}
 .cd b{display:block;font-family:Fraunces,serif;font-size:30px}
-.sky{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 10px;margin-top:30px}
-.lan{cursor:pointer;animation:bob 5s ease-in-out infinite}
-.b{width:66px;height:86px;margin:0 auto;border-radius:18px 18px 28px 28px;background:radial-gradient(circle at 50% 72%,#fff6d6,#ffbe6b 58%,#ee7f45);box-shadow:0 0 46px 10px #ffb86666;position:relative}
-.b:before{content:"";position:absolute;top:-10px;left:11px;right:11px;height:10px;border-radius:5px;background:#7a4220}
-.lan small{display:block;margin-top:12px;font-size:13px}
+/* jar */
+.jarw{width:240px;margin:6px auto 22px;animation:rise 1.4s .4s ease-out both}
+.lid{width:130px;height:24px;margin:0 auto;border-radius:8px 8px 4px 4px;background:linear-gradient(#d9965a,#8a5226);box-shadow:0 2px 10px #0006}
+.neck{width:156px;height:14px;margin:0 auto;border:2px solid #ffe9c844;border-bottom:0;border-radius:6px 6px 0 0;background:#ffffff0d}
+.glassb{width:240px;height:280px;border-radius:34px 34px 46px 46px;border:2px solid #ffe9c855;background:linear-gradient(135deg,#ffffff22,#ffffff08 40%,#ffffff12);box-shadow:inset 0 0 40px #ffd27a22,0 0 var(--g) #ffd27a77;position:relative;overflow:hidden}
+.glassb canvas{position:absolute;inset:0}
+.shine{position:absolute;left:18px;top:30px;width:14px;height:150px;border-radius:10px;background:#ffffff30;transform:rotate(3deg)}
+/* released fireflies */
+.orbs{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 10px;margin-top:26px}
+.orb{cursor:pointer;animation:bob 5s ease-in-out infinite}
+.orb i{display:block;width:34px;height:34px;margin:0 auto;border-radius:50%;background:radial-gradient(circle,#fffbe0,#ffd36b 55%,#ffb04a);box-shadow:0 0 30px 12px #ffd27a88}
+.orb small{display:block;margin-top:12px;font-size:13px}
 @keyframes bob{50%{transform:translateY(-12px)}}
 .modal{position:fixed;inset:0;background:#120826dd;z-index:5;display:flex;align-items:center;justify-content:center;padding:24px;animation:rise .5s both}
 .note{background:#fff4e2;color:#4a2a1a;max-width:370px;width:100%;border-radius:10px;padding:30px 26px;font-family:Fraunces,serif;font-style:italic;font-size:21px;line-height:1.6;box-shadow:0 0 80px #ffb86666,0 20px 50px #0008;transform:rotate(-1deg)}
 .note b{display:block;margin-top:20px;font-style:normal;font-family:Nunito;font-size:15px}
 </style></head><body>
 <canvas id="sky"></canvas><div class="moon"></div>
-<div class="hills"><svg viewBox="0 0 400 230" preserveAspectRatio="none">
-<path d="M0 120 Q80 70 170 110 T400 90 V230 H0Z" fill="#4a2350"/>
-<path d="M0 150 Q100 105 200 140 T400 125 V230 H0Z" fill="#33173f"/>
-<path d="M0 185 Q120 150 230 180 T400 165 V230 H0Z" fill="#1f0e2b"/>
-<g fill="#ffd27a"><rect class="win" x="60" y="182" width="3" height="4"/><rect class="win" x="72" y="186" width="3" height="4" style="animation-delay:.7s"/><rect class="win" x="150" y="178" width="3" height="4" style="animation-delay:1.3s"/><rect class="win" x="168" y="183" width="3" height="4" style="animation-delay:.4s"/><rect class="win" x="250" y="176" width="3" height="4" style="animation-delay:1.9s"/><rect class="win" x="270" y="180" width="3" height="4" style="animation-delay:1s"/><rect class="win" x="330" y="172" width="3" height="4" style="animation-delay:.2s"/><rect class="win" x="346" y="176" width="3" height="4" style="animation-delay:1.6s"/></g>
+<div class="hills"><svg viewBox="0 0 400 200" preserveAspectRatio="none">
+<path d="M0 100 Q80 55 170 92 T400 75 V200 H0Z" fill="#4a2350"/>
+<path d="M0 130 Q100 90 200 120 T400 108 V200 H0Z" fill="#33173f"/>
+<path d="M0 162 Q120 130 230 158 T400 145 V200 H0Z" fill="#1f0e2b"/>
+<g fill="#ffd27a"><rect class="win" x="60" y="160" width="3" height="4"/><rect class="win" x="72" y="164" width="3" height="4" style="animation-delay:.7s"/><rect class="win" x="150" y="156" width="3" height="4" style="animation-delay:1.3s"/><rect class="win" x="250" y="154" width="3" height="4" style="animation-delay:1.9s"/><rect class="win" x="330" y="150" width="3" height="4" style="animation-delay:.2s"/></g>
 </svg></div>
 <div id="app"></div>
 <script>
@@ -58,44 +63,43 @@ const base=location.origin+location.pathname;
 const NY=new Date("2027-01-01T00:00:00+05:30");
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function copy(t,btn){navigator.clipboard.writeText(t);btn.textContent="Copied ✓"}
-function wa(name,link){open("https://wa.me/?text="+encodeURIComponent(`I'm collecting little wishes for the new year 🏮 Would you leave one for me? It stays hidden until midnight, then rises as a lantern: ${link}`))}
-/* sky: stars, shooting star, layered lanterns */
-const cv=document.getElementById("sky"),cx=cv.getContext("2d");let S=[],L=[],SH=null;
-function mk(layer,burst){const W=cv.width,H=cv.height;
- const c=[{s:[12,20],v:[.12,.25],a:.4},{s:[22,32],v:[.25,.45],a:.65},{s:[38,56],v:[.45,.75],a:.95}][layer];
- const s=c.s[0]+Math.random()*(c.s[1]-c.s[0]);
- return {x:burst?W*(.2+Math.random()*.6):Math.random()*W,y:burst?H+s*2:Math.random()*H*1.1,s,
-  v:(c.v[0]+Math.random()*(c.v[1]-c.v[0]))*(burst?3:1),ph:Math.random()*6,a:c.a,layer,burst}}
-function rs(){cv.width=innerWidth;cv.height=innerHeight;
- S=Array.from({length:110},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height*.65,r:Math.random()*1.5+.3,p:Math.random()*6}));
- L=[];for(let i=0;i<10;i++)L.push(mk(0));for(let i=0;i<8;i++)L.push(mk(1));for(let i=0;i<5;i++)L.push(mk(2))}
+function wa(name,link){open("https://wa.me/?text="+encodeURIComponent(`I'm collecting little wishes for the new year 🏮 Would you drop a firefly in my jar? It stays hidden until midnight: ${link}`))}
+/* background sky */
+const cv=document.getElementById("sky"),cx=cv.getContext("2d");let S=[],SH=null;
+function rs(){cv.width=innerWidth;cv.height=innerHeight;S=Array.from({length:110},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height*.65,r:Math.random()*1.5+.3,p:Math.random()*6}))}
 rs();addEventListener("resize",rs);
-function release(n){for(let i=0;i<n;i++)setTimeout(()=>L.push(mk(1+(i%2),true)),i*120)}
-function drawL(l,t){const x=l.x+Math.sin(t/1600+l.ph)*14,w=l.s,h=l.s*1.3;
- cx.save();cx.translate(x,l.y);cx.globalAlpha=l.a;cx.shadowColor="#ffb866";cx.shadowBlur=w*1.3;
- const g=cx.createRadialGradient(0,h*.2,1,0,h*.2,h*.8);g.addColorStop(0,"#fff6d6");g.addColorStop(.55,"#ffbe6b");g.addColorStop(1,"#e8803f");
- cx.fillStyle=g;cx.beginPath();if(cx.roundRect)cx.roundRect(-w/2,-h/2,w,h,[w*.3,w*.3,w*.45,w*.45]);else cx.rect(-w/2,-h/2,w,h);cx.fill();
- cx.shadowBlur=0;cx.fillStyle="#7a4220";cx.fillRect(-w*.35,-h/2-w*.12,w*.7,w*.12);cx.restore()}
 (function loop(t=0){cx.clearRect(0,0,cv.width,cv.height);
  S.forEach(s=>{cx.fillStyle=`rgba(255,244,230,${.3+.4*Math.sin(t/900+s.p)})`;cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill()});
  if(!SH&&Math.random()<.003)SH={x:Math.random()*cv.width*.8+cv.width*.2,y:Math.random()*cv.height*.25,l:0};
  if(SH){SH.x-=9;SH.y+=4;SH.l++;cx.strokeStyle=`rgba(255,240,200,${1-SH.l/40})`;cx.lineWidth=2;cx.beginPath();cx.moveTo(SH.x,SH.y);cx.lineTo(SH.x+60,SH.y-27);cx.stroke();if(SH.l>40)SH=null}
- L.sort((a,b)=>a.layer-b.layer);
- L=L.filter(l=>!(l.burst&&l.y<-120));
- L.forEach(l=>{l.y-=l.v;if(l.y<-120&&!l.burst){l.y=cv.height+60;l.x=Math.random()*cv.width}drawL(l,t)});
  requestAnimationFrame(loop)})();
+/* the jar */
+let JF=[];
+function jarHTML(n){return `<div class="jarw"><div class="lid"></div><div class="neck"></div><div class="glassb" style="--g:${Math.min(150,40+n*4)}px"><canvas id="jc" width="240" height="280"></canvas><div class="shine"></div></div></div>`}
+function newFF(enter){return {x:enter?120:20+Math.random()*200,y:enter?8:40+Math.random()*220,a:enter?1.57:Math.random()*6.28,s:.25+Math.random()*.35,ph:Math.random()*6,fl:enter?70:0}}
+function startJar(n){const c=document.getElementById("jc");if(!c)return;const g=c.getContext("2d");
+ JF=[];for(let i=0;i<7+Math.min(n,60);i++)JF.push(newFF());
+ (function j(t=0){if(!document.body.contains(c))return;g.clearRect(0,0,240,280);
+  JF.forEach(f=>{f.a+=(Math.random()-.5)*.3;f.x+=Math.cos(f.a)*f.s;f.y+=Math.sin(f.a)*f.s;
+   if(f.x<14||f.x>226){f.a=Math.PI-f.a;f.x=Math.max(14,Math.min(226,f.x))}
+   if(f.y<14||f.y>266){f.a=-f.a;f.y=Math.max(14,Math.min(266,f.y))}
+   const gl=.55+.45*Math.sin(t/500+f.ph),r=14+f.fl*.35;if(f.fl>0)f.fl--;
+   const gr=g.createRadialGradient(f.x,f.y,0,f.x,f.y,r);gr.addColorStop(0,`rgba(255,240,170,${gl})`);gr.addColorStop(1,"rgba(255,200,90,0)");
+   g.fillStyle=gr;g.beginPath();g.arc(f.x,f.y,r,0,6.283);g.fill();
+   g.fillStyle=`rgba(255,252,220,${.6+gl*.4})`;g.beginPath();g.arc(f.x,f.y,1.8,0,6.283);g.fill()});
+  requestAnimationFrame(j)})()}
+async function count(id){const {data}=await sb.rpc("get_count",{p_id:id});return data||0}
 function route(){const p=location.hash.split("/");
  if(p[1]==="w")return wishPage(p[2]);
  if(p[1]==="o")return ownerPage(p[2],p[3]);home()}
 function head(t,s){return `<div class="year">2027</div><h1>${t}</h1><p class="sub">${s}</p>`}
 function home(){
- app.innerHTML=head("A little light for the people you love 🏮","Create your page and share it. Your friends and family leave you warm wishes. At midnight on New Year, each one rises as a lantern for you.")+
- `<div class="glass"><input id="n" maxlength="40" placeholder="Your name"><button id="b">Create my lantern page ✨</button></div><div id="out"></div>`;
- release(6);
- b.onclick=async()=>{const name=n.value.trim();if(!name)return;b.textContent="Lighting the lantern...";
-  const {data,error}=await sb.rpc("create_page",{p_name:name});b.textContent="Create my lantern page ✨";
+ app.innerHTML=head("A jar of little lights for you 🫙","Create your jar and share it. Friends and family drop in a firefly with a wish. At midnight on New Year, you open the jar.")+jarHTML(3)+
+ `<div class="glass"><input id="n" maxlength="40" placeholder="Your name"><button id="b">Make my jar ✨</button></div><div id="out"></div>`;
+ startJar(3);
+ b.onclick=async()=>{const name=n.value.trim();if(!name)return;b.textContent="Catching fireflies...";
+  const {data,error}=await sb.rpc("create_page",{p_name:name});b.textContent="Make my jar ✨";
   if(error)return out.innerHTML='<div class="glass">Something went wrong. Please try again.</div>';
-  release(10);
   const r=data[0],w=`${base}#/w/${r.id}`,o=`${base}#/o/${r.id}/${r.secret}`;
   out.innerHTML=`<div class="glass"><div class="lab">1. Share this with the people who care about you</div><div class="url">${w}</div>
   <button class="wa" id="wab">Share on WhatsApp 💬</button><button class="ghost" id="cp1">Copy link</button></div>
@@ -103,26 +107,32 @@ function home(){
   wab.onclick=()=>wa(name,w);cp1.onclick=()=>copy(w,cp1);cp2.onclick=()=>copy(o,cp2)}}
 async function wishPage(id){
  const {data:name}=await sb.rpc("get_page",{p_id:id});
- if(!name){app.innerHTML=head("😕","We couldn't find this page");return}
- app.innerHTML=head(`Leave a wish for ${esc(name)}`,"Write a few kind words. They'll stay hidden until midnight, then rise as a lantern just for them.")+
- `<div class="glass"><input id="f" maxlength="40" placeholder="Your name"><textarea id="m" rows="5" maxlength="500" placeholder="Write something from the heart..."></textarea><button id="s">Send my wish 🏮</button><p id="o"></p></div>
- <div class="glass"><div class="lab">Want to collect wishes of your own?</div><button class="ghost" onclick="location.hash=''">Make my page</button></div>`;
+ if(!name){app.innerHTML=head("😕","We couldn't find this jar");return}
+ const n=await count(id);
+ app.innerHTML=head(`Drop a firefly in ${esc(name)}'s jar`,"Write a few kind words. They stay hidden until midnight, then glow just for them.")+jarHTML(n)+
+ `<div class="glass"><input id="f" maxlength="40" placeholder="Your name"><textarea id="m" rows="5" maxlength="500" placeholder="Write something from the heart..."></textarea><button id="s">Release my firefly ✨</button><p id="o"></p></div>
+ <div class="glass"><div class="lab">Want a jar of your own?</div><button class="ghost" onclick="location.hash=''">Make my jar</button></div>`;
+ startJar(n);
  s.onclick=async()=>{if(!f.value.trim()||!m.value.trim())return;
   const {error}=await sb.rpc("add_wish",{p_id:id,p_from:f.value,p_msg:m.value});
   if(error){o.textContent="Something went wrong. Please try again.";return}
-  release(16);o.textContent="Your lantern is on its way 🕯️ It will light up for them at midnight.";m.value=""}}
+  JF.push(newFF(true));o.textContent="Your firefly is in the jar 🕯️ It will glow for them at midnight.";m.value=""}}
 async function ownerPage(id,sec){
  const {data:name}=await sb.rpc("get_page",{p_id:id});
+ const n=await count(id);
  if(NY-new Date()>0){
-  app.innerHTML=head(`${esc(name||"")}, wishes are gathering for you 🌙`,"Take a deep breath. They'll open at midnight.")+`<div class="cd" id="cd"></div>`;
+  app.innerHTML=head(`${esc(name||"")}, your jar is glowing 🌙`,"Take a deep breath. Come back at midnight to open it.")+jarHTML(n)+`<div class="cd" id="cd"></div>`;
+  startJar(n);
   const t=()=>{let s=Math.max(0,Math.floor((NY-new Date())/1000));
    cd.innerHTML=[["days",86400],["hours",3600],["mins",60],["secs",1]].map(([l,k])=>{const v=Math.floor(s/k);s-=v*k;return `<div><b>${v}</b>${l}</div>`}).join("");
    if(NY-new Date()<=0)location.reload()};t();setInterval(t,1000);return}
  const {data,error}=await sb.rpc("get_wishes",{p_id:id,p_secret:sec});
  if(error||!data){app.innerHTML=head("😕","This link doesn't look right");return}
- app.innerHTML=head("Happy New Year 🎉",`${data.length} people were thinking of you. Tap a lantern to read their note.`)+
- `<div class="sky">${data.map((w,i)=>`<div class="lan" style="animation-delay:${i*.6}s" onclick="show(${i})"><div class="b"></div><small>${esc(w.from_name)}</small></div>`).join("")}</div>`;
- release(14);window.W=data}
+ window.W=[{from_name:"The Jar",message:"Wishing you a gentle, bright 2027. You are loved more than you know."},...data];
+ app.innerHTML=head("Happy New Year 🎉",data.length?`${data.length} people were thinking of you.`:"The jar has a little note waiting for you.")+jarHTML(data.length)+`<button id="op">Open the jar ✨</button>`;
+ startJar(data.length);
+ op.onclick=()=>{app.innerHTML=head("They're all here 🌟","Tap a firefly to read its note.")+
+  `<div class="orbs">${W.map((w,i)=>`<div class="orb" style="animation-delay:${i*.5}s" onclick="show(${i})"><i></i><small>${esc(w.from_name)}</small></div>`).join("")}</div>`}}
 function show(i){const w=W[i],d=document.createElement("div");d.className="modal";
  d.innerHTML=`<div class="note">${esc(w.message)}<b>With love, ${esc(w.from_name)}</b></div>`;
  d.onclick=()=>d.remove();document.body.appendChild(d)}
