@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Heart Jar 2027</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,800;1,400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,800;1,400&family=Nunito:wght@400;600;700&family=Caveat:wght@500;700&family=Kavivanar&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <style>
@@ -43,6 +43,13 @@ button.wa{background:#34c36a;color:#fff;box-shadow:0 5px 0 #1f8a47}
 .note{background:#fff4e2;color:#4a2a1a;max-width:370px;width:100%;max-height:85vh;overflow:auto;white-space:pre-wrap;word-break:break-word;border-radius:10px;padding:30px 26px;font-family:Fraunces,serif;font-style:italic;font-size:21px;line-height:1.6;box-shadow:0 0 80px #ffb86666;animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes pop{from{transform:scale(.3) rotate(-12deg);opacity:0}to{transform:rotate(-1deg)}}
 .note b{display:block;margin-top:20px;font-style:normal;font-family:Nunito;font-size:15px}
+.paper{color:#2b2350;text-align:left;border-radius:6px 6px 14px 14px;padding:22px 16px 18px 46px;margin:12px 0;box-shadow:0 14px 40px #0007;background:linear-gradient(90deg,transparent 34px,#e8808f 34px,#e8808f 36px,transparent 36px),#fdf6e3;font-family:Caveat,Kavivanar,cursive;font-size:24px}
+.paper .hi{line-height:32px;font-weight:700}
+.paper textarea{display:block;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;resize:none;overflow:hidden;min-height:256px;color:#2b2350;caret-color:#c2185b;font:500 24px/32px Caveat,Kavivanar,cursive;background:repeating-linear-gradient(transparent 0 31px,#9bb8d8 31px 32px)}
+.paper textarea:focus{box-shadow:none}
+.paper textarea::placeholder{color:#2b235077}
+.warn{background:#ffb02e22;border:1px solid #ffc247;border-radius:14px;padding:12px;font-size:14px;line-height:1.5;margin:10px 0}
+[hidden]{display:none!important}
 </style></head><body>
 <canvas id="sky"></canvas>
 <div id="app"></div>
@@ -206,6 +213,29 @@ function heartPic(c){if(!J)return heartSVG(c);
   const m=new THREE.Mesh(geo(),mat(c));m.rotation.set(-.15,-.35,.08);sc.add(m);
   const cam=new THREE.PerspectiveCamera(30,1,.1,50);cam.position.z=4.9;J.ren.setSize(160,160,false);J.ren.render(sc,cam);pics[c]=J.ren.domElement.toDataURL()}
  return `<img alt="" src="${pics[c]}">`}
+/* ---------- letter to future me ---------- */
+function letterBox(el,id,sec){const key="letter:"+id;
+ const done=()=>el.innerHTML='<div class="glass">💌 Your letter is sealed. It will reach your email at midnight (India time) on 1 January 2028.</div>';
+ try{if(localStorage.getItem(key))return done()}catch(e){}
+ el.innerHTML=`<div class="glass"><div class="lab">Want to write to yourself? We'll email it to you on New Year 2028. This is optional.</div>
+ <button id="lo">✍️ Write to future me</button>
+ <div id="lf" hidden><div class="paper"><div class="hi">Dear future me,</div><textarea id="lt" maxlength="3000" placeholder="Right now, I am..."></textarea></div>
+ <input id="le" type="email" maxlength="200" autocomplete="email" placeholder="Your email">
+ <div class="warn">⚠️ Once you seal this letter, you <b>cannot edit, read or cancel</b> it. Check your words and your email carefully.</div>
+ <button id="ls">Seal my letter 💌</button>
+ <div id="lc" hidden><div class="lab">Send to <b id="lm"></b>? This is final.</div><button id="ly">Yes, seal it forever</button><button class="ghost" id="ln">Let me check again</button></div>
+ <button class="ghost" id="lx">No thanks</button><p id="lp"></p></div></div>`;
+ const q=i=>el.querySelector("#"+i),t=q("lt"),mail=q("le"),say=m=>q("lp").textContent=m;
+ const ask=on=>{q("lc").hidden=!on;q("ls").hidden=on;t.readOnly=mail.readOnly=on};
+ q("lo").onclick=()=>{q("lf").hidden=false;q("lo").hidden=true;t.focus()};
+ q("lx").onclick=()=>{ask(false);q("lf").hidden=true;q("lo").hidden=false};
+ t.oninput=()=>{t.style.height="auto";t.style.height=Math.ceil(t.scrollHeight/32)*32+"px"};
+ q("ls").onclick=()=>{if(!t.value.trim())return say("Write something first.");if(!mail.value.trim()||!mail.checkValidity())return say("Enter a correct email address.");say("");q("lm").textContent=mail.value.trim();ask(true)};
+ q("ln").onclick=()=>ask(false);
+ q("ly").onclick=async()=>{q("ly").disabled=true;say("Sealing...");
+  const {error}=await sb.rpc("save_letter",{p_id:String(id),p_secret:String(sec),p_email:mail.value.trim(),p_body:t.value.trim()});
+  if(error&&error.code!=="23505"){q("ly").disabled=false;ask(false);return say("Couldn't seal it. Your words are still here, please try again.")}
+  try{localStorage.setItem(key,"1")}catch(e){}done()}}
 /* ---------- pages ---------- */
 let timers=[];
 async function colorsOf(id){const {data}=await sb.rpc("get_colors",{p_id:id});return (data||[]).map(d=>okc(d.color))}
@@ -226,7 +256,8 @@ function home(){
   const r=data[0],w=`${base}#/w/${r.id}`,o=`${base}#/o/${r.id}/${r.secret}`;
   out.innerHTML=`<div class="glass"><div class="lab">1. Share this with the people who care about you</div><div class="url">${w}</div>
   <button class="wa" id="wab">Share on WhatsApp 💬</button><button class="ghost" id="cp1">Copy link</button></div>
-  <div class="glass"><div class="lab">2. This one is just for you. Keep it safe and don't share it.</div><div class="url">${o}</div><button class="ghost" id="cp2">Copy my private link</button></div>`;
+  <div class="glass"><div class="lab">2. This one is just for you. Keep it safe and don't share it.</div><div class="url">${o}</div><button class="ghost" id="cp2">Copy my private link</button></div><div id="letter"></div>`;
+  letterBox($("letter"),r.id,r.secret);
   $("wab").onclick=()=>wa(name,w);$("cp1").onclick=e=>copy(w,e.target);$("cp2").onclick=e=>copy(o,e.target);out.scrollIntoView({behavior:"smooth"})}}
 async function wishPage(id){
  const {data:name}=await sb.rpc("get_page",{p_id:id});
@@ -250,15 +281,17 @@ async function ownerPage(id,sec){
  const {data:name}=await sb.rpc("get_page",{p_id:id});
  const cs=await colorsOf(id);
  if(NY-new Date()>0){
-  app.innerHTML=head(`${esc(name||"")}, your jar is glowing 🌙`,"Take a deep breath. Come back at midnight to open it.")+jarHTML()+`<div class="cd" id="cd"></div>`;
+  app.innerHTML=head(`${esc(name||"")}, your jar is glowing 🌙`,"Take a deep breath. Come back at midnight to open it.")+jarHTML()+`<div class="cd" id="cd"></div><div id="letter"></div>`;
+  letterBox($("letter"),id,sec);
   startJar(cs);live(id);
   const t=()=>{let s=Math.max(0,Math.floor((NY-new Date())/1000));
    $("cd").innerHTML=[["days",86400],["hours",3600],["mins",60],["secs",1]].map(([l,k])=>{const v=Math.floor(s/k);s-=v*k;return `<div><b>${v}</b>${l}</div>`}).join("");
-   if(NY-new Date()<=0)location.reload()};timers.push(setInterval(t,1000));t();return}
+   if(NY-new Date()<=0&&!$("lt")?.value)location.reload()};timers.push(setInterval(t,1000));t();return}
  const {data,error}=await sb.rpc("get_wishes",{p_id:id,p_secret:sec});
  if(error||!data){app.innerHTML=head("😕","This link doesn't look right");return}
  const W=[{from_name:"The Jar",message:"Wishing you a gentle, bright 2027. You are loved more than you know.",color:"#ffc61a"},...data];
- app.innerHTML=head("Happy New Year 🎉","Your jar is full of love. Open it.")+jarHTML()+`<button id="op">Open the jar 💗</button>`;
+ app.innerHTML=head("Happy New Year 🎉","Your jar is full of love. Open it.")+jarHTML()+`<button id="op">Open the jar 💗</button><div id="letter"></div>`;
+ letterBox($("letter"),id,sec);
  startJar(data.map(d=>okc(d.color)));
  $("op").onclick=()=>{unlock();shake();tone(520,1040,.15,.6);setTimeout(()=>{
   app.innerHTML=head("They're all here 💗","Tap a heart to read its note.")+
