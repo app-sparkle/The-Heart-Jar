@@ -18,6 +18,7 @@ input::placeholder,textarea::placeholder{color:#ffffffa0}
 input:focus,textarea:focus{border-color:#ffb347}
 button{width:100%;margin:8px 0;padding:14px;border:0;border-radius:14px;font-size:17px;font-weight:600;font-family:inherit;color:#3b1a00;background:linear-gradient(#ffd27a,#ff9f43);cursor:pointer;box-shadow:0 6px 20px #ff9f4355}
 button.ghost{background:#ffffff22;color:#fff;box-shadow:none;font-size:14px;padding:10px}
+button.wa{background:#25d366;color:#fff;box-shadow:0 6px 20px #25d36655}
 .lab{font-size:13px;opacity:.85;margin-bottom:4px}
 .url{word-break:break-all;font-size:13px;background:#00000040;padding:10px;border-radius:10px;margin:6px 0}
 .cd{display:flex;gap:10px;justify-content:center;margin:16px 0}
@@ -25,10 +26,14 @@ button.ghost{background:#ffffff22;color:#fff;box-shadow:none;font-size:14px;padd
 .cd b{display:block;font-size:26px}
 .sky{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 10px;margin-top:20px}
 .lan{cursor:pointer;animation:bob 3s ease-in-out infinite}
-.lan .b{width:52px;height:68px;margin:0 auto;border-radius:12px 12px 20px 20px;background:linear-gradient(#ffd27a,#ff7a3d);box-shadow:0 0 28px #ff9f43;position:relative}
-.lan .b:before{content:"";position:absolute;top:-8px;left:8px;right:8px;height:8px;border-radius:4px;background:#8a4b1a}
+.lan .b,.fl .b,.bg .b{width:52px;height:68px;margin:0 auto;border-radius:12px 12px 20px 20px;background:linear-gradient(#ffd27a,#ff7a3d);box-shadow:0 0 28px #ff9f43;position:relative}
+.lan .b:before,.fl .b:before,.bg .b:before{content:"";position:absolute;top:-8px;left:8px;right:8px;height:8px;border-radius:4px;background:#8a4b1a}
 .lan small{display:block;margin-top:8px;font-size:12px}
 @keyframes bob{50%{transform:translateY(-10px)}}
+.fl{position:fixed;left:50%;bottom:20%;margin-left:-26px;z-index:9;animation:fly 3.2s ease-in forwards}
+@keyframes fly{to{transform:translateY(-110vh) scale(.5);opacity:0}}
+.bg{position:fixed;bottom:-90px;z-index:1;opacity:.35;animation:up linear infinite;transform:scale(.5)}
+@keyframes up{to{transform:translateY(-125vh) scale(.5)}}
 .modal{position:fixed;inset:0;background:#000a;z-index:5;display:flex;align-items:center;justify-content:center;padding:24px}
 .modal .glass{background:#2a1058;max-width:380px;width:100%;font-size:18px;line-height:1.6}
 </style></head><body>
@@ -40,6 +45,9 @@ const base=location.origin+location.pathname;
 const NY=new Date("2027-01-01T00:00:00+05:30");
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function copy(t,btn){navigator.clipboard.writeText(t);btn.textContent="Copied ✓"}
+function wa(name,link){open("https://wa.me/?text="+encodeURIComponent(`Send ${name} a New Year wish 🏮 It stays hidden until midnight, then rises as a lantern: ${link}`))}
+for(let i=0;i<8;i++){const d=document.createElement("div");d.className="bg";d.innerHTML='<div class="b"></div>';
+ d.style.left=Math.random()*90+"%";d.style.animationDuration=(14+Math.random()*14)+"s";d.style.animationDelay=(-Math.random()*20)+"s";document.body.appendChild(d)}
 const cv=document.getElementById("fw"),cx=cv.getContext("2d");let P=[];
 function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener("resize",rs);
 function boom(){const x=Math.random()*cv.width,y=Math.random()*cv.height*.5,h=Math.random()*360;
@@ -60,16 +68,22 @@ function home(){
   const {data,error}=await sb.rpc("create_page",{p_name:name});b.textContent="Create my link ✨";
   if(error)return out.innerHTML='<div class="glass">Something went wrong. Please try again.</div>';
   const r=data[0],w=`${base}#/w/${r.id}`,o=`${base}#/o/${r.id}/${r.secret}`;
-  out.innerHTML=`<div class="glass"><div class="lab">1. Share this with your friends</div><div class="url">${w}</div><button class="ghost" onclick="copy('${w}',this)">Copy link</button></div>
-  <div class="glass"><div class="lab">2. Only for you. Keep it secret and save it somewhere safe.</div><div class="url">${o}</div><button class="ghost" onclick="copy('${o}',this)">Copy secret link</button></div>`}}
+  out.innerHTML=`<div class="glass"><div class="lab">1. Share this with your friends</div><div class="url">${w}</div>
+  <button class="wa" id="wab">Share on WhatsApp 💬</button><button class="ghost" id="cp1">Copy link</button></div>
+  <div class="glass"><div class="lab">2. Only for you. Keep it secret and save it somewhere safe.</div><div class="url">${o}</div><button class="ghost" id="cp2">Copy secret link</button></div>`;
+  wab.onclick=()=>wa(name,w);cp1.onclick=()=>copy(w,cp1);cp2.onclick=()=>copy(o,cp2)}}
 async function wishPage(id){
  const {data:name}=await sb.rpc("get_page",{p_id:id});
  if(!name){app.innerHTML=head("😕","Page not found");return}
  app.innerHTML=head(`Send a wish to ${esc(name)}`,"Your wish stays hidden until midnight, then rises as a lantern.")+
- `<div class="glass"><input id="f" maxlength="40" placeholder="Your name"><textarea id="m" rows="5" maxlength="500" placeholder="Write something from the heart..."></textarea><button id="s">Send as a lantern 🏮</button><p id="o"></p></div>`;
+ `<div class="glass"><input id="f" maxlength="40" placeholder="Your name"><textarea id="m" rows="5" maxlength="500" placeholder="Write something from the heart..."></textarea><button id="s">Send as a lantern 🏮</button><p id="o"></p></div>
+ <div class="glass"><div class="lab">Want your own lantern page?</div><button class="ghost" onclick="location.hash=''">Create mine</button></div>`;
  s.onclick=async()=>{if(!f.value.trim()||!m.value.trim())return;
   const {error}=await sb.rpc("add_wish",{p_id:id,p_from:f.value,p_msg:m.value});
-  o.textContent=error?"Something went wrong. Please try again.":"Sent! It will rise as a lantern at midnight ✨";if(!error)m.value=""}}
+  if(error){o.textContent="Something went wrong. Please try again.";return}
+  const d=document.createElement("div");d.className="fl";d.innerHTML='<div class="b"></div>';document.body.appendChild(d);setTimeout(()=>d.remove(),3300);
+  for(let i=0;i<4;i++)setTimeout(boom,i*250);
+  o.textContent="Sent! It will rise as a lantern at midnight ✨";m.value=""}}
 async function ownerPage(id,sec){
  const {data:name}=await sb.rpc("get_page",{p_id:id});
  if(NY-new Date()>0){
