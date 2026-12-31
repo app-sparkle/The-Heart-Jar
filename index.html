@@ -301,4 +301,34 @@ function show(w){const d=document.createElement("div");d.className="modal";
  d.innerHTML=`<div class="note">${esc(w.message)}<b>With love, ${esc(w.from_name)}</b></div>`;
  d.onclick=()=>d.remove();document.body.appendChild(d)}
 addEventListener("hashchange",route);route();
+</script>
+<style>
+#letter{display:none!important}
+#f,#m{font-family:Caveat,Kavivanar,cursive;color:#1f3a8a;caret-color:#1f3a8a;background-color:#fdf6e3;border:0;border-radius:6px;font-size:24px;font-weight:500}
+#m{line-height:32px;height:224px;resize:none;padding:0 14px 0 46px;background-image:linear-gradient(90deg,transparent 34px,#e8808f 34px,#e8808f 36px,transparent 36px),repeating-linear-gradient(transparent 0 31px,#9bb8d8 31px 32px);background-attachment:local}
+#f::placeholder,#m::placeholder{color:#1f3a8a80}
+.note{font-family:Caveat,Kavivanar,cursive;font-style:normal;font-size:27px;color:#1f3a8a}
+#mu{position:fixed;top:12px;right:12px;z-index:4;width:46px;height:46px;padding:0;margin:0;border-radius:50%}
+</style>
+<button id="mu" aria-label="Music on or off">🔇</button>
+<script>
+(()=>{
+let ac,timer,i=0;
+const btn=document.getElementById("mu");
+const notes=[523,659,784,880,784,659,587,659,440,523,659,784,659,587,523,392];
+function play(){
+  if(ac.state!=="running"||document.hidden)return;
+  const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
+  o.frequency.value=notes[i++%notes.length];
+  g.gain.setValueAtTime(0.001,t);
+  g.gain.linearRampToValueAtTime(0.04,t+0.05);
+  g.gain.exponentialRampToValueAtTime(0.001,t+1.8);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.8);
+}
+function start(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();timer=setInterval(play,600);btn.textContent="🔊"}
+function stop(){clearInterval(timer);timer=null;btn.textContent="🔇"}
+function first(e){document.removeEventListener("click",first);if(e.target!==btn&&!timer)start()}
+document.addEventListener("click",first);
+btn.onclick=()=>timer?stop():start();
+})();
 </script></body></html>
